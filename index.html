@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-skin="night">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eight cubes</title>
+  <meta name="description" content="A companion to Solution Numbers for Eight Blocks to Madness, Part 1, by Inga Johnson and Érika Roldán: build the 2 × 2 × 2 copy of a cube, see the graph M, count the copies.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script src="boot.js"></script>
+</head>
+<body>
+  <div class="topright">
+    <button id="manualBtn" class="ctl" type="button" aria-controls="manual" aria-expanded="false" data-t-title="manualOpen" data-t-aria="manualOpen">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5M12 6.5c2-1.5 5-1.9 8.5-1.5v13c-3.5-.4-6.5 0-8.5 1.5M12 6.5v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="seg" role="group" data-t-aria="skinTip" data-t-title="skinTip">
+      <button type="button" data-skin-btn="night" data-t-title="skinNight" data-t-aria="skinNight"><span class="sw night"></span></button>
+      <button type="button" data-skin-btn="paper" data-t-title="skinPaper" data-t-aria="skinPaper"><span class="sw paper"></span></button>
+    </span>
+    <span class="seg" role="group" data-t-aria="langTip">
+      <button type="button" data-lang-btn="en" lang="en" title="English">EN</button>
+      <button type="button" data-lang-btn="fr" lang="fr" title="Français">FR</button>
+    </span>
+  </div>
+
+  <main>
+    <!-- The board: the cube Ba of the paper, unfolded; each face is a door. -->
+    <section class="view" id="v-hub">
+      <header class="hero">
+        <a class="brand" href="#" data-t-title="brandTip"><span data-t="brand">Eight cubes</span></a>
+        <h1 class="q" data-t="question">In how many ways can eight cubes make a copy of a given cube, twice its size?</h1>
+      </header>
+      <div class="table">
+        <div class="net" id="net" role="group" data-t-aria="boardAria"></div>
+      </div>
+      <div class="boardBar"><button type="button" class="pill foldBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="lbl"></span></button></div>
+
+      <article class="sheet" aria-labelledby="paperTitle">
+        <p class="rh" data-t="paperHead">Inga Johnson and Érika Roldán</p>
+        <h2 id="paperTitle"><cite data-t="paperTitle" lang="en">Solution Numbers for Eight Blocks to Madness, Part 1</cite></h2>
+        <p class="st"><span data-t="paperStatus">in preparation</span> · <span data-t="paperFrom">It grows out of the preprint</span> <a href="https://arxiv.org/abs/2407.13208">arXiv:2407.13208</a></p>
+        <p class="links">
+          <a class="tag" href="https://arxiv.org/abs/2407.13208"><span data-t="linkPreprint">Preprint</span>&nbsp;· arXiv</a>
+          <a class="tag" href="https://github.com/ErikaRoldanRoa/colored-cubes"><span data-t="linkCode">Code</span>&nbsp;· GitHub</a>
+          <a class="tag" href="https://github.com/IJohnson-math/Colored_Cube_Puzzles"><span data-t="linkData">Data</span>&nbsp;· GitHub</a>
+          <button type="button" class="citeBtn" data-t="linkCite">How to cite</button>
+        </p>
+      </article>
+    </section>
+
+    <!-- Mission I: the 2 x 2 x 2 copy of Ba. -->
+    <section class="view page" id="v-build" style="--accent: var(--n1)">
+      <nav class="crumbs"><a class="pill" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-t="back">The board</span></a></nav>
+      <p class="kicker" data-t="d1k">Mission I</p>
+      <h1 class="ptitle" data-t="d1t">A copy of Ba</h1>
+      <p class="lead" data-t="m1lead">Put eight cubes into the frame so that, from outside, it looks like Ba.</p>
+      <div class="playGrid">
+      <div class="playMain">
+      <div class="stage buildStage" role="group" tabindex="0" data-t-aria="m1stage">
+        <span class="stageLabel lab-target" data-t="m1target">Ba, the target</span>
+        <span class="stageLabel lab-hand"></span>
+        <span class="stageHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="turnHint">Drag to turn</span></span>
+      </div>
+      <div class="bar">
+        <span class="readout" role="status"></span>
+        <button type="button" class="pill" data-act="apart">Pull apart</button>
+        <button type="button" class="pill" data-act="view" data-t="viewReset">Front view</button>
+        <button type="button" class="pill" data-act="empty" data-t="m1empty">Empty the frame</button>
+        <a class="pill go next" href="#graph" hidden><span data-t="m1next">Mission II</span></a>
+      </div>
+      </div>
+      <div class="playTray">
+        <div class="trayHead">
+          <h3 data-t="m1tray">Conway’s tableau</h3>
+          <span class="seg" role="group">
+            <button type="button" data-mode="eight" data-t="m1eight">The eight</button>
+            <button type="button" data-mode="all" data-t="m1all">All 30</button>
+          </span>
+        </div>
+        <div class="tableau"></div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Mission II: the graph M, each cube on the edge between the corners where it fits. -->
+    <section class="view page" id="v-graph" style="--accent: var(--n2)">
+      <nav class="crumbs"><a class="pill" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-t="back">The board</span></a></nav>
+      <p class="kicker" data-t="d2k">Mission II</p>
+      <h1 class="ptitle" data-t="d2t">The graph M</h1>
+      <p class="lead" data-t="m2lead">Take a cube from the tableau: it lands on the cube Ba, where it fits.</p>
+      <div class="playGrid">
+      <div class="playMain">
+      <div class="graphStage" role="group" data-t-aria="m2stage"><svg role="img" data-t-aria="m2graph"></svg><div class="diceLayer"></div></div>
+      <div class="bar">
+        <span class="readout"></span>
+        <label class="morph"><span class="end" data-t="fig4">Figure 4</span><input type="range" min="0" max="1000" value="0" data-t-aria="m2morph"><span class="end" data-t="fig5">Figure 5</span></label>
+        <button type="button" class="pill" data-act="play">Play</button>
+        <button type="button" class="pill" data-act="undrag" data-t="undrag">Undo my dragging</button>
+        <a class="pill go next" href="#count" hidden><span data-t="m2next">Mission III</span></a>
+      </div>
+      </div>
+      <div class="playTray">
+        <div class="trayHead">
+          <h3 data-t="m1tray">Conway’s tableau</h3>
+          <button type="button" class="pill" data-act="all" data-t="m2all">All at once</button>
+          <span class="seg" role="group">
+            <button type="button" data-mode="eight">The eight</button>
+            <button type="button" data-mode="all" data-t="m1all">All 30</button>
+          </span>
+        </div>
+        <div class="tableau"></div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Mission III: swing the cycles of G_W in the copy, and count the copies. -->
+    <section class="view page" id="v-count" style="--accent: var(--n3)">
+      <nav class="crumbs"><a class="pill" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-t="back">The board</span></a></nav>
+      <p class="kicker" data-t="d3k">Mission III</p>
+      <h1 class="ptitle" data-t="d3t">Swing and count</h1>
+      <p class="lead" data-t="m3lead">Swing a cycle and watch the copy. How many copies can the same eight cubes make?</p>
+      <div class="trayHead">
+        <span class="seg presets" role="group" data-t-aria="m3presets">
+          <button type="button" data-preset="yours">Conway’s eight</button>
+          <button type="button" data-preset="tree" data-t="m3pTree">Ba and a tree</button>
+          <button type="button" data-preset="lone" data-t="m3pLone">An isolated corner</button>
+        </span>
+      </div>
+      <div class="countGrid">
+        <div class="graphStage"><svg role="img" data-t-aria="m3graph"></svg></div>
+        <div class="stage copyStage" role="group" tabindex="0" data-t-aria="m3stage"><div class="copyLabels" aria-hidden="true"></div><span class="stageHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="turnHint">Drag to turn</span></span></div>
+      </div>
+      <div class="swings"></div>
+      <div class="bar">
+        <span class="readout" role="status"></span>
+        <span class="found"></span>
+        <button type="button" class="pill" data-act="apart3">Pull apart</button>
+        <button type="button" class="pill go" data-act="count">How many copies?</button>
+      </div>
+      <div class="countOut" aria-live="polite"></div>
+    </section>
+
+    <!-- The sandbox: any eight cubes, every tool. -->
+    <section class="view page" id="v-sandbox" style="--accent: var(--n5)">
+      <nav class="crumbs"><a class="pill" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-t="back">The board</span></a></nav>
+      <h1 class="ptitle" data-t="d5t">The sandbox</h1>
+      <p class="lead" data-t="m5lead">Any eight cubes of the tableau, and every tool at once.</p>
+      <div class="trayHead">
+        <span class="seg presets" role="group" data-t-aria="m3presets">
+          <button type="button" data-preset="yours">Conway’s eight</button>
+          <button type="button" data-preset="tree" data-t="m3pTree">Ba and a tree</button>
+          <button type="button" data-preset="lone" data-t="m3pLone">An isolated corner</button>
+        </span>
+        <button type="button" class="pill" data-act="clear" data-t="m5clear">Empty</button>
+      </div>
+      <div class="playGrid">
+      <div class="playMain">
+      <div class="countGrid wide">
+        <div class="graphStage"><svg role="img" data-t-aria="m3graph"></svg></div>
+        <div class="stage copyStage" role="group" tabindex="0" data-t-aria="m3stage"><div class="copyLabels" aria-hidden="true"></div><span class="stageHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="turnHint">Drag to turn</span></span></div>
+      </div>
+      <div class="bar">
+        <label class="morph"><span class="end" data-t="fig4">Figure 4</span><input type="range" min="0" max="1000" value="0" data-t-aria="m2morph"><span class="end" data-t="fig5">Figure 5</span></label>
+        <button type="button" class="pill" data-act="play">Play</button>
+        <button type="button" class="pill" data-act="undrag" data-t="undrag">Undo my dragging</button>
+      </div>
+      <div class="swings"></div>
+      <div class="bar">
+        <span class="readout" role="status"></span>
+        <span class="found"></span>
+        <button type="button" class="pill" data-act="apart3">Pull apart</button>
+        <button type="button" class="pill go" data-act="count">How many copies?</button>
+      </div>
+      <div class="countOut" aria-live="polite"></div>
+      </div>
+      <div class="playTray">
+        <div class="trayHead"><h3 data-t="m1tray">Conway’s tableau</h3></div>
+        <div class="tableau"></div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Table 2, counted in the page. -->
+    <section class="view page" id="v-census" style="--accent: var(--n6)">
+      <nav class="crumbs"><a class="pill" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-t="back">The board</span></a></nav>
+      <h1 class="ptitle" data-t="d6t">Table 2</h1>
+      <p class="lead" data-t="t2lead"></p>
+      <div class="trayHead">
+        <label class="tpick"><span data-t="t2target">Target</span> <select class="tsel"></select></label>
+        <span class="readout"></span>
+        <button type="button" class="pill brute" data-t="t2brute">Check by placing the cubes</button>
+        <span class="bruteOut" aria-live="polite"></span>
+      </div>
+      <div class="t2grid">
+      <div class="t2wrap">
+        <table class="t2" aria-describedby="t2cap"></table>
+        <p class="t2cap" id="t2cap" data-t-html="t2caption"></p>
+      </div>
+      <div class="sample" hidden>
+        <div class="graphStage"><svg role="img" data-t-aria="t2graph"></svg></div>
+        <div class="sampleInfo" aria-live="polite"></div>
+      </div>
+      </div>
+    </section>
+
+    <!-- The thirty cubes: Figure 1 in the hand. -->
+    <section class="view page" id="v-cubes" style="--accent: var(--n4)">
+      <nav class="crumbs"><a class="pill" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-t="back">The board</span></a></nav>
+      <h1 class="ptitle" data-t="d4t">The thirty cubes</h1>
+      <p class="lead" data-t="d4lead"></p>
+      <div class="thirtyGrid">
+        <div class="stage cubeStage" role="group" tabindex="0" data-t-aria="c4stage"><div class="cornerLabels" aria-hidden="true"></div><span class="stageHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="turnHint">Drag to turn</span></span></div>
+        <div class="cubeInfo">
+          <h3 class="cname">Ba</h3>
+          <div class="cubeLines" aria-live="polite"></div>
+          <div class="bar">
+            <button type="button" class="pill" data-act="mirror" data-t="c4btnMirror">The mirror</button>
+            <button type="button" class="pill" data-act="target" data-t="c4btnTarget">As a target</button>
+          </div>
+          <div class="tableau"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="credit"><span>Inga Johnson · Érika Roldán</span> · <cite data-t="paperTitle" lang="en">Solution Numbers for Eight Blocks to Madness, Part 1</cite> · <a href="https://arxiv.org/abs/2407.13208">arXiv:2407.13208</a></footer>
+  </main>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="manual" id="manual" role="dialog" aria-modal="true" aria-labelledby="mTitle" inert>
+    <div class="mhead">
+      <h2 id="mTitle" data-t="brand">Eight cubes</h2>
+      <button id="manualClose" class="ctl" type="button" data-t-title="manualClose" data-t-aria="manualClose">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <h3 data-t="mBoard">The board</h3>
+    <p data-t="mBoardText"></p>
+    <h3 data-t="mFaces">The six faces</h3>
+    <ul class="faces"></ul>
+    <h3 data-t="mPaper">The paper</h3>
+    <p><cite data-t="paperTitle" lang="en">Solution Numbers for Eight Blocks to Madness, Part 1</cite>. <span data-t="mPaperText">In preparation. It grows out of the preprint</span> <a href="https://arxiv.org/abs/2407.13208">arXiv:2407.13208</a>.</p>
+    <h3 data-t="mAuthors">Authors</h3>
+    <p class="who"><b>Inga Johnson</b><span data-t="affIJ"></span></p>
+    <p class="who"><b>Érika Roldán</b><span data-t="affER"></span></p>
+    <h3 data-t="mCode">Code and data</h3>
+    <p data-t="mCodeText"></p>
+    <p class="links">
+      <a href="https://github.com/ErikaRoldanRoa/colored-cubes">ErikaRoldanRoa/colored-cubes</a>
+      <a href="https://github.com/IJohnson-math/Colored_Cube_Puzzles">IJohnson-math/Colored_Cube_Puzzles</a>
+    </p>
+    <h3 id="cite" data-t="mCite">How to cite</h3>
+    <p data-t="mCiteText"></p>
+    <div class="bib">
+      <pre id="bibtex" lang="en">@misc{JohnsonRoldan2024,
+  author        = {Inga Johnson and Erika Roldan},
+  title         = {Solution Numbers for {Eight Blocks to Madness} Puzzle},
+  year          = {2024},
+  eprint        = {2407.13208},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.CO},
+  doi           = {10.48550/arXiv.2407.13208},
+  url           = {https://arxiv.org/abs/2407.13208}
+}</pre>
+      <button id="copy" class="ctl" type="button" data-t-title="copy" data-t-aria="copy">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 5.5v-.5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      </button>
+    </div>
+  </aside>
+  <p class="visually-hidden" id="status" role="status" aria-live="polite"></p>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
