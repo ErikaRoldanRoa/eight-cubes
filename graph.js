@@ -6,7 +6,7 @@
    a cube sharing none is unusable. A collection W of eight cubes picks the subgraph G_W.
    A placement puts each cube of W at one corner of the 2 x 2 x 2 model, turned so that it
    shows the corner number of T there: an edge cube at one of its two ends, T at any corner.
-   The solution number of W is the number of placements (Theorems 1 and 2). */
+   The solution number of W is the number of placements (Theorem 1). */
 
 export function buildGraph(cubes, target) {
   const corners = cubes[target];
@@ -42,7 +42,7 @@ export function components(graph, chosen) {
   }));
 }
 
-/** The solution number by Theorems 1 and 2, with the reason, for a collection of 8 cubes. */
+/** The solution number by Theorem 1, with the reason, for a collection of 8 cubes. */
 export function solutionNumber(graph, chosen) {
   const comps = components(graph, chosen);
   const n = comps.length;

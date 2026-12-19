@@ -1,7 +1,7 @@
 /* Mission II: the graph M. A cube taken from the tableau flies to the cube Ba drawn as in
-   Figure 4 and lands where it fits: on the edge between the two corners where it can go, at the
+   Figure 3 and lands where it fits: on the edge between the two corners where it can go, at the
    middle if it fits every corner (the target), nowhere if it fits none (it comes back). The
-   drawing then turns into Figure 5, and the collection of Mission I lights up as G_W. The words
+   drawing then turns into Figure 4, and the collection of Mission I lights up as G_W. The words
    come from the page (ctx.t). */
 import { Die, Scene } from './die.js';
 import { CUBES, FACES, LAYOUTS } from './cubes.js';

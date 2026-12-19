@@ -1,6 +1,6 @@
 // node verif.mjs : the engine against the paper, on every collection of usable cubes for Ba.
-// It checks that the brute-force placements and Theorems 1 and 2 give the same number for each
-// of the C(21, 8) = 203,490 collections, and that together they give Table 2 and its 17 cells.
+// It checks that the brute-force placements and Theorem 1 give the same number for each
+// of the C(21, 8) = 203,490 collections, and that together they give Table 1 and its 17 cells.
 import { CUBES, LAYOUTS } from './cubes.js';
 import { buildGraph, components, solutionNumber, placements } from './graph.js';
 
@@ -33,14 +33,14 @@ const pick = [];
 })(0);
 
 if (total !== 203490) fail(`${total} collections, expected 203,490`);
-if (disagreements) fail(`${disagreements} collections where the placements and the theorems disagree`);
+if (disagreements) fail(`${disagreements} collections where the placements and Theorem 1 disagree`);
 if (JSON.stringify(dist) !== JSON.stringify(TABLE2)) fail('distribution ' + JSON.stringify(dist));
 for (const [k, v] of Object.entries(CELLS)) if (cells[k] !== v) fail(`cell ${k}: ${cells[k]} instead of ${v}`);
 if (Object.keys(cells).length !== 17) fail(`${Object.keys(cells).length} cells`);
 // an example of the paper: the four diagonal pairs (16 placements, four components)
 const four = new Set(['Ac', 'Cb', 'Ad', 'Db', 'Ae', 'Eb', 'Af', 'Fb']);
 if (placements(g, four).length !== 16 || components(g, four).length !== 4) fail('the four diagonal pairs');
-if (!process.exitCode) console.log(`PASS: ${total} collections; placements = Theorems 1 and 2 for each; Table 2 and its 17 cells`);
+if (!process.exitCode) console.log(`PASS: ${total} collections; placements = Theorem 1 for each; Table 1 and its 17 cells`);
 
 // The faces of the 30 cubes (cubes.js) and the turns of a cube (die.js), against the corner numbers:
 // each cube has exactly its corner numbers; there are 24 turns; a cube fits at a corner of the copy
@@ -80,9 +80,9 @@ if (!process.exitCode) console.log('PASS: the faces of the 30 cubes and the 24 t
 
 // Every target, not only Ba. For each of the 30 targets T: its 9 unusable cubes are the other
 // cubes of its row and of its column, and its mirror (as Section 2 says for Ba); M for T joins the
-// corners of the cube exactly as M for Ba does, so the drawings of Figures 4 and 5 hold for T
+// corners of the cube exactly as M for Ba does, so the drawings of Figures 3 and 4 hold for T
 // (layoutFor); Conway's eight have 16 placements; the mirror of each cube (left and right faces
-// swapped) is the cube Yx; and Table 2, counted by Theorems 1 and 2, is the same for all 30.
+// swapped) is the cube Yx; and Table 1, counted by Theorem 1, is the same for all 30.
 import { layoutFor } from './cubes.js';
 const swapName = n => n[1].toUpperCase() + n[0].toLowerCase();
 const posPairs = T => {
@@ -105,10 +105,10 @@ for (const T of names) {
     if (pick8.length === 8) { const v = solutionNumber(g, new Set(pick8)).value; if (v) d[v] = (d[v] || 0) + 1; return; }
     for (let i = start; i < use.length; i++) { pick8.push(use[i]); choose(i + 1); pick8.pop(); }
   })(0);
-  if (JSON.stringify(d) === JSON.stringify(TABLE2)) tables++; else fail(`${T}: Table 2 is ${JSON.stringify(d)}`);
+  if (JSON.stringify(d) === JSON.stringify(TABLE2)) tables++; else fail(`${T}: Table 1 is ${JSON.stringify(d)}`);
 }
-if (JSON.stringify(layoutFor('Ba')) !== JSON.stringify(LAYOUTS.Ba)) fail('layoutFor(Ba) is not the layout of Figures 4 and 5');
-if (!process.exitCode) console.log(`PASS: for all 30 targets, the unusable cubes are row, column and mirror; M joins the corners as for Ba; Conway's eight give 16; each mirror is Yx; Table 2 is the same (${tables} of 30)`);
+if (JSON.stringify(layoutFor('Ba')) !== JSON.stringify(LAYOUTS.Ba)) fail('layoutFor(Ba) is not the layout of Figures 3 and 4');
+if (!process.exitCode) console.log(`PASS: for all 30 targets, the unusable cubes are row, column and mirror; M joins the corners as for Ba; Conway's eight give 16; each mirror is Yx; Table 1 is the same (${tables} of 30)`);
 
 // Each row and each column of the tableau holds each of the 40 corner numbers exactly once (the
 // reason the page gives, under « Why these? », for the 9 unusable cubes of every target).

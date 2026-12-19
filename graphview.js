@@ -1,12 +1,12 @@
-/* The graph M of a target, drawn in SVG: its corners at their places in Figure 4 (on the cube) or
-   in Figure 5 (redrawn so that its cycles show), and every drawing in between (t from 0 to 1).
+/* The graph M of a target, drawn in SVG: its corners at their places in Figure 3 (on the cube) or
+   in Figure 4 (redrawn so that its cycles show), and every drawing in between (t from 0 to 1).
    The corners can be dragged. The page says which edges are shown, which cubes make the collection
    W, and which placement the arrows show; it gives the words (titles) and the colors (CSS custom
    properties). Nothing here is a word on the page. */
 import { components } from './graph.js';
 
 const NS = 'http://www.w3.org/2000/svg';
-const FRAC = { ad: 0.27, ae: 0.36, ac: 0.64, af: 0.73 };   // where a pair's labels sit along it in Figure 4
+const FRAC = { ad: 0.27, ae: 0.36, ac: 0.64, af: 0.73 };   // where a pair's labels sit along it in Figure 3
 const OTHER = ['--c4', '--c5', '--c6'];
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const el = (tag, attrs = {}, parent) => {
@@ -39,7 +39,7 @@ export class GraphView {
     this.chosen = new Set();                             // the collection W
     this.placement = null;                               // Map corner -> cube, for the arrows
     this.halo = new Set();                               // corners ringed (where the target can go)
-    this.guides = true;                                  // the cube's outline, in Figure 4
+    this.guides = true;                                  // the cube's outline, in Figure 3
     this.hideLabels = new Set();                         // names the page draws itself
     this.onCorner = null; this.onEdge = null; this.onDraw = null;
     this.titles = { edge: (cube, ends) => `${cube}: ${ends.join(' · ')}`, corner: v => v };
@@ -242,7 +242,7 @@ export class GraphView {
   }
 }
 
-/** The slider from Figure 4 to Figure 5, with « Play » and « Undo my dragging », for a GraphView in
+/** The slider from Figure 3 to Figure 4, with « Play » and « Undo my dragging », for a GraphView in
     `root`; t(key) gives the words. */
 export function morphControls(root, gv, t, onMove) {
   const slider = root.querySelector('.morph input'), play = root.querySelector('[data-act="play"]');

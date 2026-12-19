@@ -1,5 +1,5 @@
-/* Table 2, counted in the page: every collection of eight usable cubes for the target, by Theorems 1
-   and 2, laid out as in the paper (the parts by the shape of G_W, the totals in the last row). A
+/* Table 1, counted in the page: every collection of eight usable cubes for the target, by Theorem 1,
+   laid out as in the paper (the parts by the shape of G_W, the totals in the last row). A
    click on a number draws one of its collections. Another target gives the same table. The words
    come from the page (ctx.t). */
 import { CUBES, FACES, layoutFor } from './cubes.js';
@@ -8,7 +8,7 @@ import { GraphView } from './graphview.js';
 import { theoremText } from './count.js';
 
 const COLS = [2, 4, 6, 8, 10, 12, 16];
-/* the rows of Table 2: T not in W, then T in W with n = 1 to 4 components */
+/* the rows of Table 1: T not in W, then T in W with n = 1 to 4 components */
 const ROWS = [['out'], ['in', 1], ['in', 2], ['in', 3], ['in', 4]];
 /* the possible values of k for each n (Table 1 of the paper) */
 const KS = { 1: [7], 2: [0, 1, 2, 3, 4, 5], 3: [0, 1, 2, 3], 4: [0, 1] };

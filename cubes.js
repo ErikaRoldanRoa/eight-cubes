@@ -51,15 +51,15 @@ export const FACES = {
 };
 
 /* The two drawings of M for the target Ba, with the coordinates of the paper's own figures
-   (TikZ, y upwards). Figure 4: M drawn on the cube Ba, each corner number at its corner.
-   Figure 5: the same graph redrawn so that its cycles are easier to see. */
+   (TikZ, y upwards). Figure 3: M drawn on the cube Ba, each corner number at its corner.
+   Figure 4: the same graph redrawn so that its cycles are easier to see. */
 export const LAYOUTS = {
   Ba: {
-    cube: {   // Figure 4: front face 123, 253, 265, 162; back face 134, 354, 456, 146
+    cube: {   // Figure 3: front face 123, 253, 265, 162; back face 134, 354, 456, 146
       123: [0, 0], 253: [6, 0], 162: [0, 6], 265: [6, 6],
       134: [3.8, 1.5], 354: [9.8, 1.5], 146: [3.8, 7.5], 456: [9.8, 7.5],
     },
-    cycles: { // Figure 5: two squares, the diagonal pairs as 2-cycles
+    cycles: { // Figure 4: two squares, the diagonal pairs as 2-cycles
       123: [-4.4, 4], 162: [4.4, 4], 354: [4.4, -4], 456: [-4.4, -4],
       146: [-1.8, 1.2], 253: [1.8, 1.2], 265: [1.8, -1.2], 134: [-1.8, -1.2],
     },

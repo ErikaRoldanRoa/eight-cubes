@@ -9,6 +9,7 @@ import { mountEdges } from './edges.js';
 import { mountCount } from './count.js';
 import { mountCensus } from './census.js';
 import { mountThirty } from './thirty.js';
+import { mountInstall } from './install.js';
 
 const root = document.documentElement;
 let lang = root.lang === 'fr' ? 'fr' : 'en';
@@ -24,6 +25,7 @@ const t = (key, x) => raw(key, x).replace(/G_W/g, 'G W').replace(/\*([^*]+)\*/g,
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const html = (key, x) => esc(raw(key, x)).replace(/G_W/g, '<i>G</i><sub><i>W</i></sub>').replace(/\*([^*]+)\*/g, '<i>$1</i>');
 const mounted = {};      // the pages behind the doors, once opened
+const kept = k => { try { return localStorage.getItem('eightcubes.' + k); } catch (e) { return null; } };
 const store = (k, v) => { try { localStorage.setItem('eightcubes.' + k, v); } catch (e) { /* the page works without it */ } };
 const status = document.getElementById('status');
 const announce = msg => { status.textContent = ''; setTimeout(() => { status.textContent = msg; }, 30); };
@@ -50,6 +52,7 @@ for (const b of document.querySelectorAll('[data-lang-btn]')) b.addEventListener
 /* ---------- skins ---------- */
 function setSkin(s) {
   root.dataset.skin = s;
+  document.querySelector('meta[name="theme-color"]').content = s === 'paper' ? '#fbfaf6' : '#07060a';   // the window around the app
   for (const b of document.querySelectorAll('[data-skin-btn]')) b.setAttribute('aria-pressed', b.dataset.skinBtn === s);
   for (const v of Object.values(mounted)) if (v && v.recolor) v.recolor();
 }
@@ -122,7 +125,7 @@ const ICONS = {
     + '<path d="M10 52C17 40 29 36 40 39M10 52C21 53 35 47 40 39" fill="none" stroke="currentColor" stroke-width="2.4"/>'
     + '<g fill="currentColor"><circle cx="10" cy="12" r="3.2"/><circle cx="54" cy="12" r="3.2"/><circle cx="54" cy="52" r="3.2"/><circle cx="10" cy="52" r="3.2"/><circle cx="24" cy="25" r="3.2"/><circle cx="40" cy="25" r="3.2"/><circle cx="40" cy="39" r="3.2"/><circle cx="24" cy="39" r="3.2"/></g>',
   table: () => {
-    // Table 2: a header row, five rows of parts (filled where the paper's table has a number), the totals
+    // Table 1: a header row, five rows of parts (filled where the paper's table has a number), the totals
     const filled = ['1101001', '0001000', '1111110', '0101011', '0001001'];
     let out = '<rect x="6" y="9" width="52" height="7" rx="1.5" fill="currentColor" fill-opacity=".35"/>';
     filled.forEach((row, r) => [...row].forEach((f, c) => {
@@ -283,3 +286,4 @@ function route(ev) {
 addEventListener('hashchange', route);
 applyStrings();
 route();
+mountInstall({ t, kept, keep: store, idle: () => !Object.keys(mounted).length });

@@ -1,0 +1,16 @@
+{
+  "name": "Eight cubes",
+  "short_name": "Eight cubes",
+  "description": "A companion to Solution Numbers for Eight Blocks to Madness, Part 1, by Inga Johnson and Érika Roldán: build the 2 × 2 × 2 copy of a cube, see the graph M, count the copies.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07060a",
+  "theme_color": "#07060a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

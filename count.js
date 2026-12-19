@@ -1,9 +1,9 @@
-/* Mission III, and the sandbox: swing and count. The collection's graph G_W (Figure 5) beside its
+/* Mission III, and the sandbox: swing and count. The collection's graph G_W (Figure 4) beside its
    2 x 2 x 2 copy in 3D. Swinging a cycle sends each of its cubes to the other end of its edge: in the copy, they
    change corners and turn. With the target in the collection, a click on a corner of the tree puts
-   the target there. Each new copy is kept; how many there are, and why (Theorems 1 and 2), only
+   the target there. Each new copy is kept; how many there are, and why (Theorem 1), only
    when asked. In the sandbox (free), any eight cubes are chosen in the tableau, M is drawn whole
-   and can turn from Figure 4 into Figure 5, and the view is kept in the link. The words come
+   and can turn from Figure 3 into Figure 4, and the view is kept in the link. The words come
    from the page (ctx.t). */
 import { Die, Scene, turnFor, I3, apply } from './die.js';
 import { CUBES, FACES, LAYOUTS } from './cubes.js';
@@ -29,7 +29,7 @@ export function cycleOf(comp) {
   }
 }
 
-/** The count of a collection with copies, and why: Theorem 1, or Theorem 2 and its three cases. */
+/** The count of a collection with copies, and why: Theorem 1(a), or Theorem 1(b) and its three cases. */
 export function theoremText(ctx, sn, T) {   // as HTML
   if (sn.reason === 'theorem 1') return ctx.html(sn.n === 1 ? 'm3thm1one' : 'm3thm1', { v: sn.value, n: sn.n });
   const m = sn.n - 1;
@@ -198,7 +198,7 @@ export function mountCount(root, ctx, { free = false } = {}) {
     preset = b.dataset.preset;
     load(preset === 'yours' ? ctx.collection() : PRESETS[preset]);
   }));
-  /* the sandbox: the tableau, the drawing from Figure 4 to Figure 5, and the link */
+  /* the sandbox: the tableau, the drawing from Figure 3 to Figure 4, and the link */
   const tray = free ? new Tableau(root.querySelector('.tableau'), name => {
     if (W.has(name)) W.delete(name); else if (W.size < 8) W.add(name); else { say(ctx.t('m5full')); return; }
     preset = null; load([...W]);

@@ -6,7 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Eight cubes</title>
   <meta name="description" content="A companion to Solution Numbers for Eight Blocks to Madness, Part 1, by Inga Johnson and Érika Roldán: build the 2 × 2 × 2 copy of a cube, see the graph M, count the copies.">
+  <meta name="darkreader-lock">
+  <meta name="theme-color" content="#07060a">
+  <meta name="apple-mobile-web-app-title" content="Eight cubes">
+  <link rel="manifest" href="manifest.json">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="app.css">
   <script src="boot.js"></script>
 </head>
@@ -35,7 +40,9 @@
       <div class="table">
         <div class="net" id="net" role="group" data-t-aria="boardAria"></div>
       </div>
-      <div class="boardBar"><button type="button" class="pill foldBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="lbl"></span></button></div>
+      <div class="boardBar"><button type="button" class="pill foldBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="lbl"></span></button>
+        <button type="button" class="pill" id="installBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="install">Install the app</span></button></div>
+      <div class="iosOffer" id="iosOffer" hidden><p><span data-t="iosBefore">To install it: tap</span> <span class="tap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7a1.5 1.5 0 0 0-1.5-1.5H16M12 15V3.5M8.5 7 12 3.5 15.5 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-t="iosShare">Share,</span></span> <span data-t="iosAfter">then Add to Home Screen.</span></p><button type="button" id="iosOfferClose" data-t-title="later" data-t-aria="later"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div>
 
       <article class="sheet" aria-labelledby="paperTitle">
         <p class="rh" data-t="paperHead">Inga Johnson and Érika Roldán</p>
@@ -95,7 +102,7 @@
       <div class="graphStage" role="group" data-t-aria="m2stage"><svg role="img" data-t-aria="m2graph"></svg><div class="diceLayer"></div></div>
       <div class="bar">
         <span class="readout"></span>
-        <label class="morph"><span class="end" data-t="fig4">Figure 4</span><input type="range" min="0" max="1000" value="0" data-t-aria="m2morph"><span class="end" data-t="fig5">Figure 5</span></label>
+        <label class="morph"><span class="end" data-t="fig4">Figure 3</span><input type="range" min="0" max="1000" value="0" data-t-aria="m2morph"><span class="end" data-t="fig5">Figure 4</span></label>
         <button type="button" class="pill" data-act="play">Play</button>
         <button type="button" class="pill" data-act="undrag" data-t="undrag">Undo my dragging</button>
         <a class="pill go next" href="#count" hidden><span data-t="m2next">Mission III</span></a>
@@ -162,7 +169,7 @@
         <div class="stage copyStage" role="group" tabindex="0" data-t-aria="m3stage"><div class="copyLabels" aria-hidden="true"></div><span class="stageHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="turnHint">Drag to turn</span></span></div>
       </div>
       <div class="bar">
-        <label class="morph"><span class="end" data-t="fig4">Figure 4</span><input type="range" min="0" max="1000" value="0" data-t-aria="m2morph"><span class="end" data-t="fig5">Figure 5</span></label>
+        <label class="morph"><span class="end" data-t="fig4">Figure 3</span><input type="range" min="0" max="1000" value="0" data-t-aria="m2morph"><span class="end" data-t="fig5">Figure 4</span></label>
         <button type="button" class="pill" data-act="play">Play</button>
         <button type="button" class="pill" data-act="undrag" data-t="undrag">Undo my dragging</button>
       </div>
@@ -182,10 +189,10 @@
       </div>
     </section>
 
-    <!-- Table 2, counted in the page. -->
+    <!-- Table 1, counted in the page. -->
     <section class="view page" id="v-census" style="--accent: var(--n6)">
       <nav class="crumbs"><a class="pill" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-t="back">The board</span></a></nav>
-      <h1 class="ptitle" data-t="d6t">Table 2</h1>
+      <h1 class="ptitle" data-t="d6t">Table 1</h1>
       <p class="lead" data-t="t2lead"></p>
       <div class="trayHead">
         <label class="tpick"><span data-t="t2target">Target</span> <select class="tsel"></select></label>
@@ -266,6 +273,12 @@
       <button id="copy" class="ctl" type="button" data-t-title="copy" data-t-aria="copy">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 5.5v-.5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
       </button>
+    </div>
+    <div id="appBox" hidden>
+      <h3 data-t="mApp">On your device</h3>
+      <p data-t="mAppText"></p>
+      <p id="appHow"></p>
+      <button type="button" class="pill" id="appBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="install">Install the app</span></button>
     </div>
   </aside>
   <p class="visually-hidden" id="status" role="status" aria-live="polite"></p>

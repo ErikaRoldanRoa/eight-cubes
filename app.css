@@ -1,7 +1,7 @@
 /* Eight cubes · a companion to Solution Numbers for Eight Blocks to Madness, Part 1.
    Two skins on the same tokens: night (the default) and paper (also for printing). The six
    numbers keep their colors everywhere, as on the faces in the paper's figures; the four
-   pairs of cubes and the target keep the colors of Figures 3 to 5. */
+   pairs of cubes keep the colors of Figures 3 to 5. */
 
 :root {
   --bg0: #07060a;
@@ -18,10 +18,10 @@
   --radius: 18px;
 
   /* the six numbers */
-  --n1: #ff7d8c; --n2: #72b5ff; --n3: #7fe39a; --n4: #c8a6ff; --n5: #ffb468; --n6: #ffe26e;
-  /* the paper's face colors (Figures 1 to 3) */
-  --f1: #f9c0ba; --f2: #bcd3e8; --f3: #cdebc4; --f4: #e2d0e8; --f5: #fedcae; --f6: #fff6b3;
-  /* the four pairs and the target (Figures 3 to 5), lifted for a dark ground */
+  --n1: #c8a6ff; --n2: #ff7d8c; --n3: #ffe26e; --n4: #72b5ff; --n5: #7fe39a; --n6: #ececf0;
+  /* the paper's face colors (Figures 1 and 2) */
+  --f1: #e2d0e8; --f2: #f9c0ba; --f3: #fff6b3; --f4: #bcd3e8; --f5: #cdebc4; --f6: #f7f7f7;
+  /* the four pairs (Figures 3 to 5) and the target, lifted for a dark ground */
   --ae: #4aa8ff; --ad: #27d3a4; --ac: #ff7c3a; --af: #ff92d2; --target: #ffe14d;
 
   --body: #17141f;        /* a die, between its faces */
@@ -45,7 +45,7 @@
   --panel: rgba(28, 30, 38, 0.04);
   --stroke: rgba(28, 30, 38, 0.17);
   --focus: rgba(28, 30, 38, 0.85);
-  --n1: #c93b50; --n2: #2c69a8; --n3: #24743a; --n4: #7d4fae; --n5: #a2580f; --n6: #7a6600;
+  --n1: #7d4fae; --n2: #c93b50; --n3: #7a6600; --n4: #2c69a8; --n5: #24743a; --n6: #5f6270;
   --ae: #0072b2; --ad: #009e73; --ac: #d55e00; --af: #b8578c; --target: #b8860b;
   --core: #2a2c35;
   --sheet: #ffffff;
@@ -64,8 +64,8 @@ html, body { margin: 0; }
 body {
   min-height: 100dvh;
   background:
-    radial-gradient(900px 480px at 12% -12%, color-mix(in srgb, var(--n2) 13%, transparent), transparent 62%),
-    radial-gradient(760px 460px at 100% -6%, color-mix(in srgb, var(--n6) 8%, transparent), transparent 64%),
+    radial-gradient(900px 480px at 12% -12%, color-mix(in srgb, var(--n4) 13%, transparent), transparent 62%),
+    radial-gradient(760px 460px at 100% -6%, color-mix(in srgb, var(--n3) 8%, transparent), transparent 64%),
     var(--bg0);
   background-attachment: fixed;
   color: var(--text);
@@ -75,8 +75,8 @@ body {
 }
 :root[data-skin="paper"] body {
   background:
-    linear-gradient(color-mix(in srgb, var(--n2) 7%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
-    linear-gradient(90deg, color-mix(in srgb, var(--n2) 7%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(color-mix(in srgb, var(--n4) 7%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, color-mix(in srgb, var(--n4) 7%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
     var(--bg0);
 }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
@@ -189,8 +189,15 @@ main { max-width: 1120px; margin: 0 auto; padding: 60px 16px max(40px, env(safe-
 }
 .startTag svg { width: 18px; height: 18px; color: var(--n1); }
 .net.folded .startTag { opacity: 0; pointer-events: none; }
-.boardBar { display: flex; justify-content: center; margin: -10px 0 22px; }
-.foldBtn svg { width: 20px; height: 20px; }
+.boardBar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -10px 0 22px; }
+.boardBar svg { width: 20px; height: 20px; }
+/* on an iPhone or iPad, the two taps that install the app, until they are put away */
+.iosOffer { display: flex; align-items: center; justify-content: center; gap: 2px; margin: -14px 0 12px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.iosOffer p { margin: 0; text-align: center; text-wrap: balance; }
+.iosOffer p svg { width: 18px; height: 18px; vertical-align: -3px; }
+.iosOffer .tap { white-space: nowrap; }                        /* the sign stays with its word */
+.iosOffer button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.iosOffer button svg { width: 18px; height: 18px; }
 main:has(#v-hub.on) > footer.credit { display: none; }
 
 /* a face, wherever it is drawn: on the board, on a die */
@@ -244,7 +251,7 @@ main:has(#v-hub.on) > footer.credit { display: none; }
 .die.ghost .face::after { display: none; }
 .die.ghost.hot .face.outer { background: color-mix(in srgb, var(--face-bg) 80%, var(--stage-bg)); border-color: var(--text); }
 .die.ghost.hot .face.outer .pips { opacity: 0.8; }
-.die.ghost.nofit .face.outer { border: 2.5px solid var(--n1); }
+.die.ghost.nofit .face.outer { border: 2.5px solid var(--n2); }
 .die:focus-visible { outline: none; }
 .die:focus-visible .face { box-shadow: inset 0 0 0 3px var(--accent), 0 0 0 3px var(--accent); }
 .die.ghost:focus-visible .face.outer { border: 2.5px solid var(--focus); }
@@ -355,7 +362,7 @@ main:has(#v-hub.on) > footer.credit { display: none; }
 .seg.presets button { font-family: var(--sans); font-size: 13px; letter-spacing: 0; font-weight: 650; }
 @media (max-width: 760px) { .countGrid, .countGrid.wide { grid-template-columns: 1fr; } .copyStage { min-height: 330px; } }
 
-/* Table 2 */
+/* Table 1 */
 .tpick { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; }
 .tsel { min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--stroke); background: var(--panel); color: var(--text); font: 600 14px/1 var(--serif); }
 .t2wrap { overflow-x: auto; margin: 6px 0 16px; }
@@ -392,14 +399,14 @@ table.t2 td { min-width: 74px; }
 .mirrorPlane {
   position: absolute; left: 0; top: 0; width: calc(var(--s) * 1.7); height: calc(var(--s) * 1.5);
   margin: calc(var(--s) * -0.75) 0 0 calc(var(--s) * -0.85); transform: rotateY(90deg);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--n2) 22%, transparent), color-mix(in srgb, var(--text) 6%, transparent) 60%, color-mix(in srgb, var(--n2) 14%, transparent));
-  border: 1px solid color-mix(in srgb, var(--n2) 40%, transparent); border-radius: 4px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--n4) 22%, transparent), color-mix(in srgb, var(--text) 6%, transparent) 60%, color-mix(in srgb, var(--n2) 14%, transparent));
+  border: 1px solid color-mix(in srgb, var(--n4) 40%, transparent); border-radius: 4px;
 }
 .cubeInfo .cname { margin: 4px 0 8px; font: 700 34px/1 var(--serif); }
 .cubeLines p { margin: 0 0 8px; color: var(--muted); }
 .tableau .cell.eight .nm::after { content: " ●"; color: var(--accent); }
 
-.tableau .cell.mirrorOf { border-style: dashed; border-color: var(--n2); }
+.tableau .cell.mirrorOf { border-style: dashed; border-color: var(--n4); }
 @media (max-width: 760px) { .thirtyGrid { grid-template-columns: 1fr; } }
 
 /* ---------- the paper, under the board ---------- */
@@ -484,7 +491,7 @@ footer.credit { margin: 30px 0 0; text-align: center; font-size: 13px; color: va
   .playTray.eight .tableau .cell .nm { font-size: 10px; }
   .playTray.eight.done { position: static; }
 }
-/* Table 2 beside the collection it shows */
+/* Table 1 beside the collection it shows */
 .t2grid { display: grid; gap: 16px; align-items: start; }
 @media (min-width: 1100px) { .t2grid { grid-template-columns: auto minmax(0, 1fr); } }
 #v-census .readout { font: 500 14px/1.4 var(--sans); }
@@ -507,7 +514,7 @@ footer.credit { margin: 30px 0 0; text-align: center; font-size: 13px; color: va
 .why { margin-top: 4px; }
 @media (prefers-reduced-motion: reduce) { .diceLayer .rider { transition: none; } }
 @media print {
-  .page .crumbs, .swings, .presets, .found, .next, .boardBar, .playTray.eight { display: none; }
+  .page .crumbs, .swings, .presets, .found, .next, .boardBar, .iosOffer, .playTray.eight { display: none; }
   .stage, .graphStage, .copyStage, .cubeStage { break-inside: avoid; }
   .die .face, .door, .tableau .cell { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
